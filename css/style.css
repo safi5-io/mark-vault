@@ -1369,3 +1369,10 @@ body[data-protected="true"] {
     align-items: flex-start;
     padding-top: 6px;
 }
+
+/* ---------- MarkVault logo inside the round badge ---------- */
+.badge img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
