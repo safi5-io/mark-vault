@@ -1363,3 +1363,9 @@ body.menu-open {
     line-height: 1.6;
     color: var(--text-faint);
 }
+
+/* ---------- Inner pages: start at the top instead of centering ---------- */
+body[data-protected="true"] {
+    align-items: flex-start;
+    padding-top: 6px;
+}
