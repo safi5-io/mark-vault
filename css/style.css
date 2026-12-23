@@ -1,0 +1,1365 @@
+/* ---------- Colour theme (change colours here once) ---------- */
+:root {
+    --bg: #e4f0e7;
+    --shadow-dark: #c4d0c7;
+    --shadow-light: #ffffff;
+    --green: #43865a;
+    --green-dark: #28583c;
+    --text-soft: #789080;
+    --text-faint: #91a798;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--green-dark);
+}
+
+.screen {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Round logo badge (overlaps the card) ---------- */
+.badge {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto -48px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--green);
+    box-shadow:
+        8px 8px 16px var(--shadow-dark),
+        -8px -8px 16px var(--shadow-light);
+}
+
+.badge svg {
+    width: 46px;
+    height: 46px;
+}
+
+/* ---------- Main card ---------- */
+.card {
+    padding: 66px 26px 28px;
+    border-radius: 36px;
+    background: var(--bg);
+    box-shadow:
+        12px 12px 26px var(--shadow-dark),
+        -12px -12px 26px var(--shadow-light);
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 0 0 9px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    transform: translateY(-50%);
+    color: var(--green);
+    pointer-events: none;
+}
+
+input {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
+    border: none;
+    outline: none;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 16px;   /* 16px stops phones zooming in when you tap */
+    transition: box-shadow 0.25s ease;
+
+    box-shadow:
+        inset 5px 5px 10px var(--shadow-dark),
+        inset -5px -5px 10px var(--shadow-light);
+}
+
+input::placeholder {
+    color: var(--text-faint);
+}
+
+input:focus {
+    box-shadow:
+        inset 6px 6px 12px var(--shadow-dark),
+        inset -6px -6px 12px var(--shadow-light),
+        0 0 0 2px rgba(67, 134, 90, 0.35);
+}
+
+/* ---------- Floating button ---------- */
+.btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    box-shadow:
+        6px 6px 14px #b3c4b7,
+        -6px -6px 14px var(--shadow-light);
+}
+
+.btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+    box-shadow:
+        inset 4px 4px 9px #2f6342,
+        inset -4px -4px 9px #5aaa75;
+}
+
+/* ---------- Small texts ---------- */
+.register-text {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+.register-text a {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.secure-note {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-faint);
+}
+
+.secure-note svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 360px) {
+    .card {
+        padding: 66px 18px 24px;
+    }
+    h1 {
+        font-size: 25px;
+    }
+}
+
+/* ---------- Registration page extras ---------- */
+.back-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--green);
+    transition: transform 0.15s ease;
+    box-shadow:
+        5px 5px 10px var(--shadow-dark),
+        -5px -5px 10px var(--shadow-light);
+}
+
+.back-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.back-btn:active {
+    transform: scale(0.94);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.hint {
+    margin: 8px 0 0 6px;
+    font-size: 12px;
+    color: var(--text-faint);
+}
+
+/* ---------- Subject selection page ---------- */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page-head .back-btn {
+    position: static;
+}
+
+.head-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--green);
+    box-shadow:
+        5px 5px 10px var(--shadow-dark),
+        -5px -5px 10px var(--shadow-light);
+}
+
+.head-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.page-title {
+    text-align: left;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.page-sub {
+    color: var(--text-soft);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 26px;
+}
+
+.subject-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.subject-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0;
+    transition: box-shadow 0.25s ease, transform 0.15s ease;
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light);
+}
+
+.subject-card:active {
+    transform: scale(0.98);
+}
+
+/* the real checkbox is hidden; the .check box is drawn instead */
+.subject-card input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.subject-card input:focus {
+    box-shadow: none;
+}
+
+.check {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--bg);
+    color: transparent;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.check svg {
+    width: 16px;
+    height: 16px;
+}
+
+.subject-card input:checked + .check {
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+    color: #ffffff;
+    box-shadow:
+        3px 3px 7px var(--shadow-dark),
+        -3px -3px 7px var(--shadow-light);
+}
+
+.subject-card input:checked ~ .subject-name {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.subject-card input:focus-visible + .check {
+    outline: 2px solid rgba(67, 134, 90, 0.6);
+    outline-offset: 2px;
+}
+
+.btn-wide {
+    margin-top: 0;
+}
+
+/* ---------- Dashboard page ---------- */
+.round-btn {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--green);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow:
+        5px 5px 10px var(--shadow-dark),
+        -5px -5px 10px var(--shadow-light);
+}
+
+.round-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.round-btn:active {
+    transform: scale(0.94);
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.greeting {
+    font-size: 19px;
+    color: var(--text-soft);
+    margin-bottom: 2px;
+}
+
+.student-name {
+    text-align: left;
+    font-size: 34px;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.tagline {
+    font-size: 14px;
+    color: var(--text-soft);
+    margin-bottom: 28px;
+}
+
+.action-card {
+    display: block;
+    margin-bottom: 24px;
+    padding: 26px 20px 22px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--green-dark);
+    border-radius: 30px;
+    background: linear-gradient(145deg, #e9f4ec, #dbeadf);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow:
+        10px 10px 22px var(--shadow-dark),
+        -10px -10px 22px var(--shadow-light);
+}
+
+.action-card.alt {
+    background: linear-gradient(145deg, #e3f3ea, #d3e9dc);
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+}
+
+.action-card:active {
+    transform: scale(0.98);
+    box-shadow:
+        inset 6px 6px 14px var(--shadow-dark),
+        inset -6px -6px 14px var(--shadow-light);
+}
+
+.action-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+    color: #ffffff;
+    box-shadow:
+        5px 5px 11px var(--shadow-dark),
+        -5px -5px 11px var(--shadow-light);
+}
+
+.action-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+.action-card h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.action-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+}
+
+.go-btn {
+    width: 74px;
+    height: 38px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--green);
+    box-shadow:
+        4px 4px 9px var(--shadow-dark),
+        -4px -4px 9px var(--shadow-light);
+}
+
+.go-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ---------- Quick summary ---------- */
+.summary {
+    padding: 20px 16px 18px;
+    border-radius: 26px;
+    background: var(--bg);
+    box-shadow:
+        inset 5px 5px 11px var(--shadow-dark),
+        inset -5px -5px 11px var(--shadow-light);
+}
+
+.summary h3 {
+    margin: 0 0 14px 6px;
+    font-size: 15px;
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.stat {
+    padding: 12px 6px;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--bg);
+    box-shadow:
+        4px 4px 9px var(--shadow-dark),
+        -4px -4px 9px var(--shadow-light);
+}
+
+.stat strong {
+    display: block;
+    font-size: 18px;
+    color: var(--green);
+    margin-bottom: 3px;
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+/* ---------- Add results page ---------- */
+.section-title {
+    margin: 26px 0 14px 6px;
+    font-size: 15px;
+}
+
+.subject-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.mark-row {
+    padding: 16px;
+    border-radius: 22px;
+    background: var(--bg);
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light);
+}
+
+.mark-row.has-error {
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light),
+        0 0 0 2px rgba(181, 82, 74, 0.55);
+}
+
+.mark-row-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+select,
+.mark-input {
+    width: 100%;
+    padding: 14px 14px;
+    border: none;
+    outline: none;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 16px;
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+select:focus,
+.mark-input:focus {
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light),
+        0 0 0 2px rgba(67, 134, 90, 0.35);
+}
+
+.mark-row-bottom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slash {
+    font-size: 22px;
+    color: var(--text-soft);
+}
+
+.remove-row {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: #b5524a;
+    cursor: pointer;
+    box-shadow:
+        4px 4px 8px var(--shadow-dark),
+        -4px -4px 8px var(--shadow-light);
+}
+
+.remove-row svg {
+    width: 18px;
+    height: 18px;
+}
+
+.remove-row:active {
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.remove-row.hidden {
+    display: none;
+}
+
+.btn-soft {
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--green);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow:
+        5px 5px 11px var(--shadow-dark),
+        -5px -5px 11px var(--shadow-light);
+}
+
+.btn-soft svg {
+    width: 20px;
+    height: 20px;
+}
+
+.btn-soft:active {
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+.form-message {
+    min-height: 22px;
+    margin: 18px 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    color: #b5524a;
+}
+
+.form-message.ok {
+    color: var(--green);
+}
+
+/* ---------- View results page ---------- */
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow:
+        inset 4px 4px 9px var(--shadow-dark),
+        inset -4px -4px 9px var(--shadow-light);
+}
+
+.tab {
+    padding: 11px 4px;
+    border: none;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.tab.active {
+    background: var(--bg);
+    color: var(--green);
+    box-shadow:
+        4px 4px 9px var(--shadow-dark),
+        -4px -4px 9px var(--shadow-light);
+}
+
+.tab-panel {
+    margin-bottom: 24px;
+}
+
+.empty-text {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+/* ----- Exam cards (tap to open) ----- */
+.exam-card {
+    margin-bottom: 14px;
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light);
+}
+
+.exam-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px;
+    list-style: none;
+    cursor: pointer;
+}
+
+.exam-summary::-webkit-details-marker {
+    display: none;
+}
+
+.exam-info strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.exam-info span {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.exam-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.grade {
+    min-width: 38px;
+    padding: 5px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    border-radius: 10px;
+    background: var(--bg);
+    box-shadow:
+        inset 2px 2px 5px var(--shadow-dark),
+        inset -2px -2px 5px var(--shadow-light);
+}
+
+.exam-body {
+    padding: 0 18px 18px;
+}
+
+.exam-table,
+.sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.exam-table th,
+.exam-table td {
+    padding: 9px 4px;
+    text-align: right;
+    border-bottom: 1px solid rgba(120, 144, 128, 0.2);
+}
+
+.exam-table th:first-child,
+.exam-table td:first-child {
+    text-align: left;
+}
+
+.exam-table th {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.exam-totals {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.exam-totals div {
+    padding: 10px 4px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.exam-totals strong {
+    display: block;
+    font-size: 15px;
+    color: var(--green);
+}
+
+.exam-totals span {
+    font-size: 11px;
+    color: var(--text-soft);
+}
+
+/* ----- Subjects tab ----- */
+.subject-stat {
+    margin-bottom: 14px;
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light);
+}
+
+.subject-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.bar {
+    height: 12px;
+    border-radius: 8px;
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+}
+
+.subject-stat small {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+/* ----- Sheet tab (spreadsheet style) ----- */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow:
+        inset 4px 4px 9px var(--shadow-dark),
+        inset -4px -4px 9px var(--shadow-light);
+}
+
+.sheet-table th,
+.sheet-table td {
+    padding: 11px 12px;
+    white-space: nowrap;
+    text-align: center;
+    border: 1px solid rgba(120, 144, 128, 0.25);
+}
+
+.sheet-table th {
+    font-size: 12px;
+    color: var(--green);
+    background: rgba(67, 134, 90, 0.08);
+}
+
+.sheet-table th:first-child,
+.sheet-table td:first-child {
+    position: sticky;
+    left: 0;
+    text-align: left;
+    font-weight: 600;
+    background: #dcebe0;
+}
+
+/* ----- Overall average ----- */
+.overall {
+    display: flex;
+    align-items: center;
+    padding: 20px 10px;
+    border-radius: 24px;
+    background: var(--bg);
+    box-shadow:
+        6px 6px 13px var(--shadow-dark),
+        -6px -6px 13px var(--shadow-light);
+}
+
+.overall-item {
+    flex: 1;
+    text-align: center;
+}
+
+.overall-item span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--text-soft);
+}
+
+.overall-item strong {
+    font-size: 28px;
+    color: var(--green);
+}
+
+.overall-divider {
+    width: 2px;
+    height: 46px;
+    border-radius: 2px;
+    box-shadow:
+        inset 1px 1px 2px var(--shadow-dark),
+        inset -1px -1px 2px var(--shadow-light);
+}
+
+.sample-note {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-faint);
+}
+
+/* ---------- Sliding glass tab pill (iOS style) ---------- */
+.tabs {
+    position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.tab {
+    position: relative;
+    z-index: 2;
+}
+
+/* the sliding pill replaces the old per-tab raised look */
+.tab.active {
+    background: transparent;
+    box-shadow: none;
+    color: var(--green);
+}
+
+.tab-thumb {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 0;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    cursor: grab;
+    transition:
+        transform 0.4s cubic-bezier(0.25, 1.1, 0.35, 1),
+        width 0.3s ease,
+        scale 0.25s ease,
+        box-shadow 0.25s ease;
+    box-shadow:
+        3px 3px 8px rgba(120, 144, 128, 0.35),
+        -2px -2px 6px rgba(255, 255, 255, 0.9);
+}
+
+/* while a finger is holding the pill */
+.tab-thumb.holding {
+    scale: 1.1;
+    cursor: grabbing;
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow:
+        5px 7px 16px rgba(120, 144, 128, 0.45),
+        -3px -3px 8px rgba(255, 255, 255, 0.95);
+}
+
+/* while dragging, follow the finger instantly (no delay) */
+.tab-thumb.dragging {
+    transition: scale 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ---------- Custom subject box ---------- */
+.custom-add {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.custom-add input {
+    padding-left: 18px;
+}
+
+.custom-add .round-btn {
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+    color: #ffffff;
+}
+
+/* ---------- Protected pages: hidden until login is checked ---------- */
+body[data-protected="true"]:not(.ready) {
+    visibility: hidden;
+}
+
+/* ---------- Dashboard: subjects stat is a link ---------- */
+a.stat {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+a.stat:active {
+    box-shadow:
+        inset 3px 3px 7px var(--shadow-dark),
+        inset -3px -3px 7px var(--shadow-light);
+}
+
+/* ---------- Delete exam button ---------- */
+.exam-actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.delete-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--bg);
+    color: #b5524a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+    box-shadow:
+        4px 4px 9px var(--shadow-dark),
+        -4px -4px 9px var(--shadow-light);
+}
+
+.delete-btn:active {
+    transform: scale(0.97);
+}
+
+.delete-btn.armed {
+    background: #b5524a;
+    color: #ffffff;
+    box-shadow:
+        inset 3px 3px 7px #8f3d37,
+        inset -3px -3px 7px #cf6d65;
+}
+
+.delete-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* ---------- Contact developer card ---------- */
+.help-card {
+    margin-top: 22px;
+    border-radius: 20px;
+    background: var(--bg);
+    box-shadow:
+        5px 5px 11px var(--shadow-dark),
+        -5px -5px 11px var(--shadow-light);
+}
+
+.help-card summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 16px;
+    list-style: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--green);
+}
+
+.help-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.help-card summary svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.help-card[open] {
+    box-shadow:
+        inset 4px 4px 9px var(--shadow-dark),
+        inset -4px -4px 9px var(--shadow-light);
+}
+
+.help-body {
+    padding: 4px 18px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.help-body p {
+    margin-bottom: 8px;
+}
+
+.help-line {
+    color: var(--green-dark);
+    word-break: break-word;
+}
+
+.help-line a {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.help-warning {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #8f3d37;
+    box-shadow:
+        inset 3px 3px 6px var(--shadow-dark),
+        inset -3px -3px 6px var(--shadow-light);
+}
+
+/* ---------- Floating top bar ---------- */
+
+/* the fade-in must not leave a transform behind (it blocks sticky/fixed) */
+.screen {
+    animation: fadeUp 0.6s ease backwards;
+}
+
+/* Subjects, Dashboard, Add Results, View Results */
+.page-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 14px 0;
+    margin-bottom: 16px;
+    background: linear-gradient(to bottom, var(--bg) 70%, rgba(228, 240, 231, 0));
+}
+
+/* Registration page back button */
+.screen > .back-btn {
+    position: fixed;
+    top: 20px;
+    left: max(20px, calc(50vw - 200px));
+    z-index: 30;
+}
+
+/* ---------- Slide-in menu ---------- */
+body.menu-open {
+    overflow: hidden;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(40, 88, 60, 0.35);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    width: min(310px, 84vw);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    border-radius: 0 32px 32px 0;
+    background: var(--bg);
+    box-shadow: 12px 0 30px rgba(40, 88, 60, 0.28);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+        transform 0.35s cubic-bezier(0.25, 1, 0.35, 1),
+        visibility 0s linear 0.35s;
+}
+
+.menu-panel.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+        transform 0.35s cubic-bezier(0.25, 1, 0.35, 1),
+        visibility 0s linear 0s;
+}
+
+.menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.menu-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.menu-user strong {
+    display: block;
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-user small {
+    font-size: 12px;
+    color: var(--text-soft);
+}
+
+.menu-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #4f9a68, #3b7a51);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow:
+        4px 4px 9px var(--shadow-dark),
+        -4px -4px 9px var(--shadow-light);
+}
+
+.menu-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 16px;
+    border: none;
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--green-dark);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+        5px 5px 11px var(--shadow-dark),
+        -5px -5px 11px var(--shadow-light);
+}
+
+.menu-item svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    color: var(--green);
+}
+
+.menu-item:active {
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+.menu-item.current {
+    color: var(--green);
+    box-shadow:
+        inset 4px 4px 8px var(--shadow-dark),
+        inset -4px -4px 8px var(--shadow-light);
+}
+
+.menu-item.danger,
+.menu-item.danger svg {
+    color: #b5524a;
+}
+
+.menu-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-faint);
+}

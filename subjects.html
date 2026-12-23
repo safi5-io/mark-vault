@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e4f0e7">
+
+    <title>Select Subjects - Student Marks Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-protected="true">
+
+    <main class="screen">
+
+        <!-- Top bar -->
+        <header class="page-head">
+            <a href="dashboard.html" class="back-btn" aria-label="Back to dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 5l-7 7 7 7"/>
+                </svg>
+            </a>
+            <div class="head-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/>
+                    <path d="M12 6v13"/>
+                </svg>
+            </div>
+        </header>
+
+        <h1 class="page-title">Select Your Subjects</h1>
+        <p class="page-sub">Choose the subjects you want to track your marks for</p>
+
+        <form id="subjectsForm">
+
+            <!-- Cards are built by JavaScript from the database -->
+            <div class="subject-list" id="subjectList">
+                <p class="empty-text">Loading your subjects...</p>
+            </div>
+
+            <h3 class="section-title">Not in the list?</h3>
+            <div class="custom-add">
+                <input type="text" id="customSubject" maxlength="40"
+                       placeholder="Add your own subject" autocomplete="off">
+                <button type="button" id="addCustomBtn" class="round-btn" aria-label="Add subject">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </button>
+            </div>
+            <p id="customMessage" class="form-message" role="alert"></p>
+
+            <p id="formMessage" class="form-message" role="alert"></p>
+
+            <button type="submit" class="btn btn-wide">
+                <span>Continue</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

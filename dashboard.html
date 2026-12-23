@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e4f0e7">
+
+    <title>Dashboard - Student Marks Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-protected="true">
+	
+    <main class="screen">
+
+        <!-- Top bar -->
+        <header class="page-head">
+            <button type="button" id="menuBtn" class="round-btn" aria-label="Open menu"
+        aria-expanded="false" aria-controls="menuPanel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </button>
+			<button type="button" id="logoutBtn" class="round-btn" aria-label="Log out">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3"/>
+                    <path d="M16 8l4 4-4 4M20 12H10"/>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Greeting -->
+        <p class="greeting" id="greeting">Good Afternoon,</p>
+        <h1 class="student-name" id="studentName">Student</h1>
+        <p class="tagline">Stay consistent, keep improving!</p>
+
+        <!-- Two big action cards -->
+        <a href="add-results.html" class="action-card">
+            <div class="action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="4" width="14" height="17" rx="3"/>
+                    <path d="M9 4V3h6v1M12 9v6M9 12h6"/>
+                </svg>
+            </div>
+            <h2>Add Exam Results</h2>
+            <p>Enter new exam or test marks</p>
+            <span class="go-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </span>
+        </a>
+
+        <a href="view-results.html" class="action-card alt">
+            <div class="action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </div>
+            <h2>View Results</h2>
+            <p>View all your saved results and performance</p>
+            <span class="go-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </span>
+        </a>
+
+        <!-- Quick summary -->
+        <section class="summary">
+            <h3>Quick Summary</h3>
+            <div class="summary-row">
+				<a href="subjects.html" class="stat" aria-label="Edit your subjects">
+                    <strong id="statSubjects">6</strong>
+                    <span>Subjects</span>
+                </a>
+                <div class="stat">
+                    <strong id="statExams">8</strong>
+                    <span>Exams</span>
+                </div>
+                <div class="stat">
+                    <strong id="statAverage">87.5%</strong>
+                    <span>Average</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- Slide-in menu -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <nav class="menu-panel" id="menuPanel" aria-label="Main menu" aria-hidden="true">
+
+        <div class="menu-top">
+            <div class="menu-user">
+                <span class="menu-avatar" id="menuAvatar">S</span>
+                <div>
+                    <strong id="menuName">Student</strong>
+                    <small>Student</small>
+                </div>
+            </div>
+            <button type="button" class="round-btn" id="menuClose" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+        </div>
+
+        <a href="dashboard.html" class="menu-item current">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9z"/>
+            </svg>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="add-results.html" class="menu-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="4" width="14" height="17" rx="3"/>
+                <path d="M9 4V3h6v1M12 9v6M9 12h6"/>
+            </svg>
+            <span>Add Exam Results</span>
+        </a>
+
+        <a href="view-results.html" class="menu-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>
+            </svg>
+            <span>View Results</span>
+        </a>
+
+        <a href="subjects.html" class="menu-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/>
+                <path d="M12 6v13"/>
+            </svg>
+            <span>My Subjects</span>
+        </a>
+
+        <button type="button" class="menu-item danger" id="menuLogout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3"/>
+                <path d="M16 8l4 4-4 4M20 12H10"/>
+            </svg>
+            <span>Log out</span>
+        </button>
+
+        <p class="menu-footer">
+            Developed by SAFIULLAH A<br>
+            Coimbatore, Tamil Nadu
+        </p>
+
+    </nav>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
